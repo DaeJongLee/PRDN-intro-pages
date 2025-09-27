@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 PDRN 전문 안내</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .lang-selector {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .lang-buttons {
+            display: inline-flex;
+            background: rgba(255,255,255,0.9);
+            border-radius: 25px;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            margin: 2px;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 25px 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .pdrn-info {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+        }
+
+        .pdrn-info h3 {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .pdrn-info h3::before {
+            content: '💎';
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .info-card .emoji {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .info-card .title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .info-card .desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+
+        .product-card {
+            background: white;
+            border: 2px solid #f1f3f4;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            border-color: #667eea;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 12px 0;
+        }
+
+        .product-features li {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+            margin-right: 5px;
+        }
+
+        .gift-badge {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-text {
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 12px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                margin: 5px;
+                border-radius: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .lang-btn {
+                padding: 6px 8px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="lang-selector">
+        <div class="lang-buttons">
+            <button onclick="switchLanguage('ko')" class="lang-btn active" data-lang="ko">한국어</button>
+            <button onclick="switchLanguage('en')" class="lang-btn" data-lang="en">English</button>
+            <button onclick="switchLanguage('ja')" class="lang-btn" data-lang="ja">日本語</button>
+            <button onclick="switchLanguage('zh')" class="lang-btn" data-lang="zh">中文</button>
+            <button onclick="switchLanguage('es')" class="lang-btn" data-lang="es">Español</button>
+            <button onclick="switchLanguage('ru')" class="lang-btn" data-lang="ru">Русский</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 data-translate="title">💎 PDRN 전문 안내</h1>
+            <div class="subtitle" data-translate="subtitle">연어 DNA에서 온 재생의 힘</div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title" data-translate="what_is">📌 PDRN이란?</div>
+                <div class="pdrn-info">
+                    <h3 data-translate="pdrn_full">Polydeoxyribonucleotide</h3>
+                    <p><strong data-translate="salmon_dna">연어 정자 DNA</strong><span data-translate="pdrn_desc">에서 추출한 성분으로 세포 재생과 회복을 촉진하는 </span><span class="highlight" data-translate="regen_material">재생 물질</span><span data-translate="pdrn_desc2">입니다. 피부과, 미용·재생 분야에서 널리 사용됩니다.</span></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" data-translate="benefits">🌟 주요 효능</div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="emoji">🔄</span>
+                        <div class="title" data-translate="skin_regen">피부 재생</div>
+                        <div class="desc" data-translate="skin_regen_desc">손상된 피부 회복 탄력 개선</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="emoji">🛡️</span>
+                        <div class="title" data-translate="anti_inflam">항염 작용</div>
+                        <div class="desc" data-translate="anti_inflam_desc">자극·붉음증 완화 진정 효과</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="emoji">💧</span>
+                        <div class="title" data-translate="moisturize">보습 강화</div>
+                        <div class="desc" data-translate="moisturize_desc">피부 장벽 강화 건강한 피부 유지</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="emoji">⚡</span>
+                        <div class="title" data-translate="scar_improve">흉터 개선</div>
+                        <div class="desc" data-translate="scar_improve_desc">여드름 흉터 수술 자국 회복 도움</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" data-translate="products">🧴 약국 내 PDRN 제품</div>
+                
+                <div class="product-card">
+                    <div class="product-header">
+                        <div>
+                            <div class="product-name" data-translate="rejubion">🔹 리쥬비온</div>
+                        </div>
+                        <div class="product-price">33,000원</div>
+                    </div>
+                    <ul class="product-features">
+                        <li data-translate="rejubion_desc1">데일리 보습 + 재생 케어 크림</li>
+                        <li data-translate="rejubion_desc2">가벼운 제형, 일상적으로 사용하기 적합</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div>
+                            <div class="product-name" data-translate="rejuvenex">🔹 리쥬비넥스</div>
+                            <span class="badge" data-translate="first_otc">국내 최초 OTC</span>
+                        </div>
+                        <div class="product-price">42,000원</div>
+                    </div>
+                    <ul class="product-features">
+                        <li data-translate="rejuvenex_desc1">국내 최초 일반의약품(OTC) 허가 PDRN 제품</li>
+                        <li data-translate="rejuvenex_desc2">안전성·효과가 입증된 유일한 OTC 라인</li>
+                        <li data-translate="rejuvenex_desc3">피부 재생·보습·진정 효과 모두 보장</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div>
+                            <div class="product-name" data-translate="rx_essence">🔹 RX PDRN 에센스</div>
+                            <span class="badge" data-translate="plant_pdrn">식물성 PDRN</span>
+                            <span class="badge gift-badge" data-translate="gift">증정</span>
+                        </div>
+                        <div class="product-price">50,000원</div>
+                    </div>
+                    <ul class="product-features">
+                        <li data-translate="rx_essence_desc1">Phyto PDRN (인삼 유래) 성분 함유</li>
+                        <li data-translate="rx_essence_desc2">끈적임 없는 빠른 흡수, 집중 재생 케어</li>
+                        <li data-translate="rx_essence_desc3">구매 시 20,000원 상당 7days 마스크팩 증정</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div>
+                            <div class="product-name" data-translate="rx_cream">🔹 RX PDRN 크림</div>
+                            <span class="badge" data-translate="plant_pdrn">식물성 PDRN</span>
+                            <span class="badge gift-badge" data-translate="gift">증정</span>
+                        </div>
+                        <div class="product-price">55,000원</div>
+                    </div>
+                    <ul class="product-features">
+                        <li data-translate="rx_cream_desc1">Phyto PDRN (인삼 유래) 성분 함유</li>
+                        <li data-translate="rx_cream_desc2">장시간 촉촉함 유지, 피부 장벽 강화</li>
+                        <li data-translate="rx_cream_desc3">수면팩처럼 밤 케어용으로 인기</li>
+                        <li data-translate="rx_cream_desc4">구매 시 20,000원 상당 7days 마스크팩 증정</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-text" data-translate="cta_text">
+                    ✨ "연어 DNA와 인삼에서 온 재생 에너지"<br>
+                    👉 피부 건강과 회복을 위한 현명한 선택!
+                </div>
+            </div>
+        </div>
+
+        <div class="footer" data-translate="footer">
+            궁금한 점이 있으시면 약사에게 문의해주세요<br>
+            전문 상담을 통해 맞춤형 제품을 추천드립니다
+        </div>
+    </div>
+
+    <script>
+        // 다국어 번역 데이터
+        const translations = {
+            ko: {
+                title: "💎 PDRN 전문 안내",
+                subtitle: "연어 DNA에서 온 재생의 힘",
+                what_is: "📌 PDRN이란?",
+                pdrn_full: "Polydeoxyribonucleotide",
+                salmon_dna: "연어 정자 DNA",
+                pdrn_desc: "에서 추출한 성분으로 세포 재생과 회복을 촉진하는 ",
+                regen_material: "재생 물질",
+                pdrn_desc2: "입니다. 피부과, 미용·재생 분야에서 널리 사용됩니다.",
+                benefits: "🌟 주요 효능",
+                skin_regen: "피부 재생",
+                skin_regen_desc: "손상된 피부 회복 탄력 개선",
+                anti_inflam: "항염 작용",
+                anti_inflam_desc: "자극·붉음증 완화 진정 효과",
+                moisturize: "보습 강화",
+                moisturize_desc: "피부 장벽 강화 건강한 피부 유지",
+                scar_improve: "흉터 개선",
+                scar_improve_desc: "여드름 흉터 수술 자국 회복 도움",
+                products: "🧴 약국 내 PDRN 제품",
+                rejubion: "🔹 리쥬비온",
+                rejubion_desc1: "데일리 보습 + 재생 케어 크림",
+                rejubion_desc2: "가벼운 제형, 일상적으로 사용하기 적합",
+                rejuvenex: "🔹 리쥬비넥스",
+                first_otc: "국내 최초 OTC",
+                rejuvenex_desc1: "국내 최초 일반의약품(OTC) 허가 PDRN 제품",
+                rejuvenex_desc2: "안전성·효과가 입증된 유일한 OTC 라인",
+                rejuvenex_desc3: "피부 재생·보습·진정 효과 모두 보장",
+                rx_essence: "🔹 RX PDRN 에센스",
+                plant_pdrn: "식물성 PDRN",
+                gift: "증정",
+                rx_essence_desc1: "Phyto PDRN (인삼 유래) 성분 함유",
+                rx_essence_desc2: "끈적임 없는 빠른 흡수, 집중 재생 케어",
+                rx_essence_desc3: "구매 시 20,000원 상당 7days 마스크팩 증정",
+                rx_cream: "🔹 RX PDRN 크림",
+                rx_cream_desc1: "Phyto PDRN (인삼 유래) 성분 함유",
+                rx_cream_desc2: "장시간 촉촉함 유지, 피부 장벽 강화",
+                rx_cream_desc3: "수면팩처럼 밤 케어용으로 인기",
+                rx_cream_desc4: "구매 시 20,000원 상당 7days 마스크팩 증정",
+                cta_text: "✨ \"연어 DNA와 인삼에서 온 재생 에너지\"<br>👉 피부 건강과 회복을 위한 현명한 선택!",
+                footer: "궁금한 점이 있으시면 약사에게 문의해주세요<br>전문 상담을 통해 맞춤형 제품을 추천드립니다"
+            },
+            en: {
+                title: "💎 PDRN Professional Guide",
+                subtitle: "Regenerative Power from Salmon DNA",
+                what_is: "📌 What is PDRN?",
+                pdrn_full: "Polydeoxyribonucleotide",
+                salmon_dna: "Salmon sperm DNA",
+                pdrn_desc: " extracted component that promotes cellular regeneration and recovery, a ",
+                regen_material: "regenerative material",
+                pdrn_desc2: ". Widely used in dermatology and aesthetic medicine.",
+                benefits: "🌟 Key Benefits",
+                skin_regen: "Skin Regeneration",
+                skin_regen_desc: "Damaged skin recovery & elasticity improvement",
+                anti_inflam: "Anti-inflammatory",
+                anti_inflam_desc: "Reduces irritation & redness, soothing effect",
+                moisturize: "Moisturizing",
+                moisturize_desc: "Strengthens skin barrier & maintains healthy skin",
+                scar_improve: "Scar Improvement",
+                scar_improve_desc: "Helps heal acne scars & surgical marks",
+                products: "🧴 PDRN Products in Pharmacy",
+                rejubion: "🔹 Rejubion",
+                rejubion_desc1: "Daily moisturizing + regenerative care cream",
+                rejubion_desc2: "Light texture, suitable for daily use",
+                rejuvenex: "🔹 Rejuvenex",
+                first_otc: "First OTC in Korea",
+                rejuvenex_desc1: "First OTC PDRN product approved in Korea",
+                rejuvenex_desc2: "Only OTC line with proven safety & efficacy",
+                rejuvenex_desc3: "Guarantees skin regeneration, moisturizing & soothing",
+                rx_essence: "🔹 RX PDRN Essence",
+                plant_pdrn: "Plant-based PDRN",
+                gift: "Free Gift",
+                rx_essence_desc1: "Contains Phyto PDRN (Ginseng-derived) ingredient",
+                rx_essence_desc2: "Non-sticky fast absorption, intensive regeneration",
+                rx_essence_desc3: "Free 7-day mask pack worth $15 with purchase",
+                rx_cream: "🔹 RX PDRN Cream",
+                rx_cream_desc1: "Contains Phyto PDRN (Ginseng-derived) ingredient",
+                rx_cream_desc2: "Long-lasting moisture, strengthens skin barrier",
+                rx_cream_desc3: "Popular for overnight care like sleeping pack",
+                rx_cream_desc4: "Free 7-day mask pack worth $15 with purchase",
+                cta_text: "✨ \"Regenerative Energy from Salmon DNA & Ginseng\"<br>👉 Smart choice for skin health & recovery!",
+                footer: "Please consult with pharmacist for any questions<br>We provide personalized product recommendations"
+            },
+            ja: {
+                title: "💎 PDRN 専門ガイド",
+                subtitle: "サーモンDNAから生まれた再生力",
+                what_is: "📌 PDRNとは？",
+                pdrn_full: "ポリデオキシリボヌクレオチド",
+                salmon_dna: "サーモン精子DNA",
+                pdrn_desc: "から抽出された成分で、細胞再生と回復を促進する",
+                regen_material: "再生物質",
+                pdrn_desc2: "です。皮膚科、美容・再生分野で広く使用されています。",
+                benefits: "🌟 主な効能",
+                skin_regen: "肌再生",
+                skin_regen_desc: "損傷した肌の回復・弾力改善",
+                anti_inflam: "抗炎症作用",
+                anti_inflam_desc: "刺激・赤み緩和、鎮静効果",
+                moisturize: "保湿強化",
+                moisturize_desc: "肌バリア強化・健康な肌維持",
+                scar_improve: "傷跡改善",
+                scar_improve_desc: "ニキビ跡・手術跡の回復支援",
+                products: "🧴 薬局内PDRN製品",
+                rejubion: "🔹 リジュビオン",
+                rejubion_desc1: "デイリー保湿+再生ケアクリーム",
+                rejubion_desc2: "軽いテクスチャー、日常使用に適している",
+                rejuvenex: "🔹 リジュビネックス",
+                first_otc: "韓国初OTC",
+                rejuvenex_desc1: "韓国初の一般医薬品(OTC)承認PDRN製品",
+                rejuvenex_desc2: "安全性・効果が実証された唯一のOTCライン",
+                rejuvenex_desc3: "肌再生・保湿・鎮静効果をすべて保証",
+                rx_essence: "🔹 RX PDRN エッセンス",
+                plant_pdrn: "植物性PDRN",
+                gift: "プレゼント",
+                rx_essence_desc1: "フィトPDRN（高麗人参由来）成分含有",
+                rx_essence_desc2: "べたつかない速い吸収、集中再生ケア",
+                rx_essence_desc3: "購入時2万円相当7daysマスクパックプレゼント",
+                rx_cream: "🔹 RX PDRN クリーム",
+                rx_cream_desc1: "フィトPDRN（高麗人参由来）成分含有",
+                rx_cream_desc2: "長時間しっとり持続、肌バリア強化",
+                rx_cream_desc3: "スリーピングパックのようなナイトケアで人気",
+                rx_cream_desc4: "購入時2万円相当7daysマスクパックプレゼント",
+                cta_text: "✨ \"サーモンDNAと高麗人参からの再生エネルギー\"<br>👉 肌の健康と回復のための賢明な選択！",
+                footer: "ご質問がございましたら薬剤師にお尋ねください<br>専門相談を通じてオーダーメイド製品をご推薦いたします"
+            },
+            zh: {
+                title: "💎 PDRN 专业指南",
+                subtitle: "来自三文鱼DNA的再生力量",
+                what_is: "📌 什么是PDRN？",
+                pdrn_full: "聚脱氧核糖核苷酸",
+                salmon_dna: "三文鱼精子DNA",
+                pdrn_desc: "提取的成分，促进细胞再生和修复的",
+                regen_material: "再生物质",
+                pdrn_desc2: "。广泛应用于皮肤科和美容再生领域。",
+                benefits: "🌟 主要功效",
+                skin_regen: "肌肤再生",
+                skin_regen_desc: "受损皮肤修复·弹性改善",
+                anti_inflam: "抗炎作用",
+                anti_inflam_desc: "缓解刺激·红肿，镇静效果",
+                moisturize: "保湿强化",
+                moisturize_desc: "强化肌肤屏障·维持健康肌肤",
+                scar_improve: "疤痕改善",
+                scar_improve_desc: "帮助痘疤·手术疤痕恢复",
+                products: "🧴 药店内PDRN产品",
+                rejubion: "🔹 丽珠比昂",
+                rejubion_desc1: "日常保湿+再生护理霜",
+                rejubion_desc2: "质地轻盈，适合日常使用",
+                rejuvenex: "🔹 丽珠比耐克斯",
+                first_otc: "韩国首个OTC",
+                rejuvenex_desc1: "韩国首个非处方药(OTC)认证PDRN产品",
+                rejuvenex_desc2: "安全性·效果得到验证的唯一OTC产品线",
+                rejuvenex_desc3: "保证肌肤再生·保湿·镇静全效果",
+                rx_essence: "🔹 RX PDRN 精华",
+                plant_pdrn: "植物性PDRN",
+                gift: "赠品",
+                rx_essence_desc1: "含有植物PDRN（人参提取）成分",
+                rx_essence_desc2: "不粘腻快速吸收，集中再生护理",
+                rx_essence_desc3: "购买时赠送价值2万韩元7天面膜套装",
+                rx_cream: "🔹 RX PDRN 面霜",
+                rx_cream_desc1: "含有植物PDRN（人参提取）成分",
+                rx_cream_desc2: "长效保湿，强化肌肤屏障",
+                rx_cream_desc3: "如睡眠面膜般的夜间护理，深受欢迎",
+                rx_cream_desc4: "购买时赠送价值2万韩元7天面膜套装",
+                cta_text: "✨ \"来自三文鱼DNA和人参的再生能量\"<br>👉 肌肤健康与修复的明智选择！",
+                footer: "如有疑问请咨询药师<br>通过专业咨询为您推荐定制化产品"
+            },
+            es: {
+                title: "💎 Guía Profesional PDRN",
+                subtitle: "Poder Regenerativo del ADN de Salmón",
+                what_is: "📌 ¿Qué es PDRN?",
+                pdrn_full: "Polidesoxirribonucleótido",
+                salmon_dna: "ADN de esperma de salmón",
+                pdrn_desc: " componente extraído que promueve la regeneración y recuperación celular, un ",
+                regen_material: "material regenerativo",
+                pdrn_desc2: ". Ampliamente utilizado en dermatología y medicina estética.",
+                benefits: "🌟 Beneficios Principales",
+                skin_regen: "Regeneración Cutánea",
+                skin_regen_desc: "Recuperación de piel dañada y mejora elasticidad",
+                anti_inflam: "Antiinflamatorio",
+                anti_inflam_desc: "Reduce irritación y enrojecimiento, efecto calmante",
+                moisturize: "Hidratación",
+                moisturize_desc: "Fortalece barrera cutánea y mantiene piel sana",
+                scar_improve: "Mejora Cicatrices",
+                scar_improve_desc: "Ayuda sanar cicatrices de acné y marcas quirúrgicas",
+                products: "🧴 Productos PDRN en Farmacia",
+                rejubion: "🔹 Rejubion",
+                rejubion_desc1: "Crema diaria hidratante + cuidado regenerativo",
+                rejubion_desc2: "Textura ligera, adecuada para uso diario",
+                rejuvenex: "🔹 Rejuvenex",
+                first_otc: "Primer OTC en Corea",
+                rejuvenex_desc1: "Primer producto PDRN OTC aprobado en Corea",
+                rejuvenex_desc2: "Única línea OTC con seguridad y eficacia probada",
+                rejuvenex_desc3: "Garantiza regeneración, hidratación y efecto calmante",
+                rx_essence: "🔹 RX PDRN Esencia",
+                plant_pdrn: "PDRN Vegetal",
+                gift: "Regalo Gratis",
+                rx_essence_desc1: "Contiene ingrediente Fito PDRN (derivado de ginseng)",
+                rx_essence_desc2: "Absorción rápida no pegajosa, cuidado regenerativo intensivo",
+                rx_essence_desc3: "Pack de mascarillas 7 días gratis (valor $15) con compra",
+                rx_cream: "🔹 RX PDRN Crema",
+                rx_cream_desc1: "Contiene ingrediente Fito PDRN (derivado de ginseng)",
+                rx_cream_desc2: "Hidratación duradera, fortalece barrera cutánea",
+                rx_cream_desc3: "Popular para cuidado nocturno como mascarilla nocturna",
+                rx_cream_desc4: "Pack de mascarillas 7 días gratis (valor $15) con compra",
+                cta_text: "✨ \"Energía Regenerativa del ADN de Salmón y Ginseng\"<br>👉 ¡Elección inteligente para salud y recuperación cutánea!",
+                footer: "Por favor consulte al farmacéutico para cualquier pregunta<br>Ofrecemos recomendaciones de productos personalizadas"
+            },
+            ru: {
+                title: "💎 Профессиональный Гид PDRN",
+                subtitle: "Регенеративная Сила ДНК Лосося",
+                what_is: "📌 Что такое PDRN?",
+                pdrn_full: "Полидезоксирибонуклеотид",
+                salmon_dna: "ДНК спермы лосося",
+                pdrn_desc: " экстрагированный компонент, который способствует клеточной регенерации и восстановлению, ",
+                regen_material: "регенеративный материал",
+                pdrn_desc2: ". Широко используется в дерматологии и эстетической медицине.",
+                benefits: "🌟 Основные Преимущества",
+                skin_regen: "Регенерация Кожи",
+                skin_regen_desc: "Восстановление поврежденной кожи и улучшение эластичности",
+                anti_inflam: "Противовоспалительное",
+                anti_inflam_desc: "Уменьшает раздражение и покраснение, успокаивающий эффект",
+                moisturize: "Увлажнение",
+                moisturize_desc: "Укрепляет кожный барьер и поддерживает здоровую кожу",
+                scar_improve: "Улучшение Рубцов",
+                scar_improve_desc: "Помогает заживлять шрамы от акне и хирургические следы",
+                products: "🧴 PDRN Продукты в Аптеке",
+                rejubion: "🔹 Ребьюбион",
+                rejubion_desc1: "Ежедневный увлажняющий + регенеративный крем",
+                rejubion_desc2: "Легкая текстура, подходит для ежедневного использования",
+                rejuvenex: "🔹 Ребьювенекс",
+                first_otc: "Первый OTC в Корее",
+                rejuvenex_desc1: "Первый PDRN продукт OTC, одобренный в Корее",
+                rejuvenex_desc2: "Единственная OTC линия с доказанной безопасностью и эффективностью",
+                rejuvenex_desc3: "Гарантирует регенерацию кожи, увлажнение и успокаивающий эффект",
+                rx_essence: "🔹 RX PDRN Эссенция",
+                plant_pdrn: "Растительный PDRN",
+                gift: "Бесплатный Подарок",
+                rx_essence_desc1: "Содержит ингредиент Фито PDRN (производный женьшеня)",
+                rx_essence_desc2: "Быстрое не липкое впитывание, интенсивная регенерация",
+                rx_essence_desc3: "Бесплатный набор масок на 7 дней (стоимость $15) при покупке",
+                rx_cream: "🔹 RX PDRN Крем",
+                rx_cream_desc1: "Содержит ингредиент Фито PDRN (производный женьшеня)",
+                rx_cream_desc2: "Длительное увлажнение, укрепляет кожный барьер",
+                rx_cream_desc3: "Популярен для ночного ухода как ночная маска",
+                rx_cream_desc4: "Бесплатный набор масок на 7 дней (стоимость $15) при покупке",
+                cta_text: "✨ \"Регенеративная Энергия от ДНК Лосося и Женьшеня\"<br>👉 Умный выбор для здоровья и восстановления кожи!",
+                footer: "Пожалуйста, проконсультируйтесь с фармацевтом по любым вопросам<br>Мы предоставляем персонализированные рекомендации продуктов"
+            }
+        };
+
+        let currentLang = 'ko';
+
+        function switchLanguage(lang) {
+            if (currentLang === lang) return;
+            
+            currentLang = lang;
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update all translatable elements
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.dataset.translate;
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            
+            // Add animation effect
+            document.querySelector('.container').style.opacity = '0.8';
+            setTimeout(() => {
+                document.querySelector('.container').style.opacity = '1';
+            }, 150);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.product-card, .info-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease-out';
+                observer.observe(card);
+            });
+
+            // Touch effects
+            cards.forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Price highlight effects
+            const prices = document.querySelectorAll('.product-price');
+            prices.forEach(price => {
+                price.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                });
+                
+                price.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
